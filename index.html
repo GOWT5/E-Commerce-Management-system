@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TractoBook – Smart Farming Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="#">🚜 TractoBook</a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPanel('booking');return false;">Book Service</a></li>
+      <li><a href="#" onclick="showPanel('weather');return false;">Weather</a></li>
+      <li><a href="#" onclick="showPanel('mandi');return false;">Mandi Prices</a></li>
+      <li><a href="#" onclick="showPanel('schemes');return false;">Schemes</a></li>
+      <li><a href="#" onclick="showPanel('market');return false;">Marketplace</a></li>
+    </ul>
+    <button class="nav-cta" onclick="scrollToDash()">Open Dashboard</button>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </div>
+</nav>
+<script src="script.js"></script>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="closeSidebar()">&#10005;</button>
+  <ul>
+    <li><a href="#" onclick="showPanel('booking');closeSidebar();">📋 Book Service</a></li>
+    <li><a href="#" onclick="showPanel('voice');closeSidebar();">🎙️ Voice Book</a></li>
+    <li><a href="#" onclick="showPanel('mybookings');closeSidebar();">🗂 My Bookings</a></li>
+    <li><a href="#" onclick="showPanel('tracking');closeSidebar();">📍 Live Track</a></li>
+    <li><a href="#" onclick="showPanel('weather');closeSidebar();">🌤 Weather</a></li>
+    <li><a href="#" onclick="showPanel('crop');closeSidebar();">🌾 Crop Advisor</a></li>
+    <li><a href="#" onclick="showPanel('market');closeSidebar();">🛒 Marketplace</a></li>
+    <li><a href="#" onclick="showPanel('mandi');closeSidebar();">💰 Mandi Prices</a></li>
+    <li><a href="#" onclick="showPanel('schemes');closeSidebar();">🏛 Schemes</a></li>
+    <li><a href="#" onclick="showPanel('loan');closeSidebar();">🏦 Loan Calc</a></li>
+    <li><a href="#" onclick="showPanel('ratings');closeSidebar();">⭐ Ratings</a></li>
+    <li><a href="#" onclick="showPanel('notifs');closeSidebar();">🔔 Notifications</a></li>
+    <li><a href="#" onclick="showPanel('profile');closeSidebar();">👤 Profile</a></li>
+  </ul>
+</div>
+
+<div id="toast-container"></div>
+
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-badge">🌾 India's Smart Farm Network</span>
+      <h1>Book Tractors.<br>Hire Labour.<br><span class="green-text">All in One App.</span></h1>
+      <p class="hero-sub">Connect with tractors, harvesters, water tankers and labour — with AI weather, mandi prices and govt schemes.</p>
+      <div class="hero-btns">
+        <button class="btn btn-green" onclick="scrollToDash()">🚀 Open Dashboard</button>
+        <button class="btn btn-outline" onclick="showPanel('voice');scrollToDash();">🎙️ Voice Book</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">4.8★</span><span class="stat-label">Avg Rating</span></div>
+        <div class="stat"><span class="stat-num">80%</span><span class="stat-label">AI Accuracy</span></div>
+        <div class="stat"><span class="stat-num">₹3,500</span><span class="stat-label">Avg Booking</span></div>
+      </div>
+    </div>
+    <div class="hero-phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="app-topbar">🚜 TractoBook</div>
+          <div class="app-grid">
+            <div class="app-tile tile-green">🚜<br><span>Tractor</span></div>
+            <div class="app-tile tile-amber">🌾<br><span>Harvester</span></div>
+            <div class="app-tile tile-blue">💧<br><span>Water Tanker</span></div>
+            <div class="app-tile tile-teal">👷<br><span>Labour</span></div>
+          </div>
+          <div class="app-status-bar">📍 Labourers On The Way</div>
+          <div class="app-rating-bar">⭐⭐⭐⭐⭐ 4.8</div>
+          <div class="app-ai-bar">🤖 Peak Season: Book early!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="dash-wrap">
+    <div class="section-label">FARMER DASHBOARD</div>
+    <h2 class="dash-title">Control Panel</h2>
+    <div class="dash-layout">
+
+      <div class="dash-menu">
+        <button class="dmenu-btn active" id="db-booking" onclick="showPanel('booking')"><span>📋</span> Book Service</button>
+        <button class="dmenu-btn" id="db-voice" onclick="showPanel('voice')"><span>🎙️</span> Voice Book</button>
+        <button class="dmenu-btn" id="db-mybookings" onclick="showPanel('mybookings')"><span>🗂</span> My Bookings</button>
+        <button class="dmenu-btn" id="db-tracking" onclick="showPanel('tracking')"><span>📍</span> Live Track</button>
+        <button class="dmenu-btn" id="db-weather" onclick="showPanel('weather')"><span>🌤</span> Weather</button>
+        <button class="dmenu-btn" id="db-crop" onclick="showPanel('crop')"><span>🌾</span> Crop Advisor</button>
+        <button class="dmenu-btn" id="db-market" onclick="showPanel('market')"><span>🛒</span> Marketplace</button>
+        <button class="dmenu-btn" id="db-mandi" onclick="showPanel('mandi')"><span>💰</span> Mandi Prices</button>
+        <button class="dmenu-btn" id="db-schemes" onclick="showPanel('schemes')"><span>🏛</span> Govt Schemes</button>
+        <button class="dmenu-btn" id="db-loan" onclick="showPanel('loan')"><span>🏦</span> Loan Calc</button>
+        <button class="dmenu-btn" id="db-ratings" onclick="showPanel('ratings')"><span>⭐</span> Ratings</button>
+        <button class="dmenu-btn" id="db-notifs" onclick="showPanel('notifs')"><span>🔔</span> Notifications <span class="notif-badge" id="notif-badge">3</span></button>
+        <button class="dmenu-btn" id="db-profile" onclick="showPanel('profile')"><span>👤</span> Profile</button>
+      </div>
+
+      <div class="dash-content">
+
+        <!-- BOOKING -->
+        <div class="panel active" id="panel-booking">
+          <h3 class="panel-title">📋 Book a Service</h3>
+          <div class="service-grid">
+            <div class="svc-card" onclick="selectService(this,'Tractor','🚜',500)"><div class="svc-icon">🚜</div><div class="svc-name">Tractor</div><div class="svc-price">₹500/hr</div></div>
+            <div class="svc-card" onclick="selectService(this,'Harvester','🌾',800)"><div class="svc-icon">🌾</div><div class="svc-name">Harvester</div><div class="svc-price">₹800/hr</div></div>
+            <div class="svc-card" onclick="selectService(this,'Water Tanker','💧',300)"><div class="svc-icon">💧</div><div class="svc-name">Water Tanker</div><div class="svc-price">₹300/trip</div></div>
+            <div class="svc-card" onclick="selectService(this,'Labour','👷',600)"><div class="svc-icon">👷</div><div class="svc-name">Labour</div><div class="svc-price">₹600/day</div></div>
+            <div class="svc-card" onclick="selectService(this,'Sprayer Drone','🚁',1200)"><div class="svc-icon">🚁</div><div class="svc-name">Sprayer Drone</div><div class="svc-price">₹1200/hr</div></div>
+            <div class="svc-card" onclick="selectService(this,'Soil Testing','🧪',200)"><div class="svc-icon">🧪</div><div class="svc-name">Soil Testing</div><div class="svc-price">₹200/test</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Your Name *</label><input type="text" id="bk-name" class="field" placeholder="Full name"/></div>
+            <div class="form-group"><label>Phone *</label><input type="tel" id="bk-phone" class="field" placeholder="10-digit number" maxlength="10"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Location *</label><input type="text" id="bk-loc" class="field" placeholder="Village name"/></div>
+            <div class="form-group"><label>Date *</label><input type="date" id="bk-date" class="field"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Duration</label><input type="text" id="bk-qty" class="field" placeholder="e.g. 4 hours" oninput="updateCost()"/></div>
+            <div class="form-group"><label>Estimated Cost</label><input type="text" id="bk-cost" class="field amber-text" readonly placeholder="Auto calculated"/></div>
+          </div>
+          <div class="form-group"><label>Notes</label><textarea id="bk-notes" class="field" rows="2" placeholder="Special requirements..."></textarea></div>
+          <button class="btn btn-green btn-lg" onclick="submitBooking()">📋 Confirm Booking</button>
+        </div>
+
+        <!-- VOICE -->
+        <div class="panel" id="panel-voice">
+          <h3 class="panel-title">🎙️ Voice Booking</h3>
+          <div class="voice-box">
+            <p class="muted">Speak in Tamil, Hindi or English to book instantly</p>
+            <div class="lang-row">
+              <button class="lang-btn active" id="lb-en" onclick="setLang('en')">🇬🇧 English</button>
+              <button class="lang-btn" id="lb-ta" onclick="setLang('ta')">🇮🇳 தமிழ்</button>
+              <button class="lang-btn" id="lb-hi" onclick="setLang('hi')">🇮🇳 हिंदी</button>
+            </div>
+            <button class="mic-button" id="micBtn" onclick="toggleVoice()">🎤</button>
+            <p class="voice-status muted" id="voice-status">Click the mic and speak</p>
+            <div class="transcript-box" id="voice-transcript">Your speech will appear here...</div>
+            <div class="voice-result" id="voice-result" style="display:none;">
+              <h4 style="color:var(--green);">✅ Booking Detected</h4>
+              <p id="voice-booking-text" class="muted"></p>
+              <button class="btn btn-green" style="margin-top:.75rem;" onclick="confirmVoiceBooking()">Confirm Booking</button>
+            </div>
+            <div class="voice-examples">
+              <p>💡 Try saying:</p>
+              <p>"I need a tractor tomorrow for 4 hours"</p>
+              <p>"Enakku nalaiku tractor venum"</p>
+              <p>"Mujhe kal tractor chahiye"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MY BOOKINGS -->
+        <div class="panel" id="panel-mybookings">
+          <h3 class="panel-title">🗂 My Bookings</h3>
+          <div id="bookings-list"></div>
+        </div>
+
+        <!-- LIVE TRACKING -->
+        <div class="panel" id="panel-tracking">
+          <h3 class="panel-title">📍 Live Tracking</h3>
+          <div class="map-canvas" id="mapCanvas">
+            <div class="road road-h" style="top:30%"></div>
+            <div class="road road-h" style="top:55%"></div>
+            <div class="road road-v" style="left:25%"></div>
+            <div class="road road-v" style="left:60%"></div>
+            <div class="map-marker" id="tractor-marker" style="left:28%;top:38%">🚜</div>
+            <div class="map-pulse" id="map-pulse" style="left:28%;top:38%"></div>
+            <div class="map-marker" style="left:68%;top:58%">🏡</div>
+            <div class="map-marker" style="left:48%;top:26%">👷</div>
+            <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+              <line x1="28%" y1="38%" x2="68%" y2="58%" stroke="#4caf50" stroke-width="2" stroke-dasharray="8,4" opacity="0.7"/>
+            </svg>
+            <div class="map-info-bar">
+              <span><strong>🚜 ETA:</strong> <span id="eta-display" class="green-text">12 min</span></span>
+              <span><strong>📏 Dist:</strong> <span class="amber-text">3.2 km</span></span>
+              <span><strong>🏎 Speed:</strong> <span class="green-text">24 km/h</span></span>
+            </div>
+          </div>
+          <div class="track-actions">
+            <button class="btn btn-green" onclick="simulateTracking()">▶ Simulate</button>
+            <button class="btn btn-outline" onclick="callDriver()">📞 Call Driver</button>
+            <button class="btn btn-outline" onclick="stopTracking()">⏹ Stop</button>
+          </div>
+        </div>
+
+        <!-- WEATHER -->
+        <div class="panel" id="panel-weather">
+          <h3 class="panel-title">🌤 Farm Weather</h3>
+          <div id="weather-loading" class="loading-box"><div class="spinner"></div><p>Loading weather...</p></div>
+          <div id="weather-content" style="display:none;">
+            <div class="weather-main">
+              <div class="w-big-icon" id="w-icon">☀️</div>
+              <div>
+                <div class="w-temp" id="w-temp">32°C</div>
+                <div class="muted" id="w-desc">Clear Sky</div>
+                <div class="w-stats">
+                  <span id="w-hum">💧 45%</span>
+                  <span id="w-wind">💨 18 km/h</span>
+                  <span id="w-rain">🌧 10%</span>
+                </div>
+                <div class="weather-tip" id="w-tip">✅ Great day for field work!</div>
+              </div>
+            </div>
+            <h4 class="sub-heading">7-Day Forecast</h4>
+            <div class="forecast-grid" id="forecast-grid"></div>
+            <h4 class="sub-heading">📊 Monthly Rainfall</h4>
+            <div class="bar-chart" id="rain-chart"></div>
+          </div>
+        </div>
+
+        <!-- CROP ADVISOR -->
+        <div class="panel" id="panel-crop">
+          <h3 class="panel-title">🌾 AI Crop Advisor</h3>
+          <div class="form-row">
+            <div class="form-group"><label>State</label>
+              <select class="field" id="crop-state">
+                <option value="">Select State</option>
+                <option>Tamil Nadu</option><option>Maharashtra</option><option>Punjab</option>
+                <option>Uttar Pradesh</option><option>Karnataka</option><option>Gujarat</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Season</label>
+              <select class="field" id="crop-season">
+                <option value="">Select Season</option>
+                <option>Kharif (Jun-Nov)</option><option>Rabi (Nov-Apr)</option><option>Zaid (Mar-Jun)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Soil Type</label>
+              <select class="field" id="crop-soil">
+                <option value="">Select Soil</option>
+                <option>Black Cotton Soil</option><option>Red Laterite Soil</option>
+                <option>Alluvial Soil</option><option>Sandy Loam</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Land (Acres)</label>
+              <input type="number" class="field" id="crop-acres" placeholder="e.g. 5"/>
+            </div>
+          </div>
+          <button class="btn btn-green btn-lg" onclick="getCropAdvice()">🤖 Get AI Advice</button>
+          <div id="crop-result" style="display:none;margin-top:1.5rem;"></div>
+        </div>
+
+        <!-- MARKETPLACE -->
+        <div class="panel" id="panel-market">
+          <h3 class="panel-title">🛒 Farm Marketplace</h3>
+          <div class="market-toolbar">
+            <input class="field" id="mkt-search" placeholder="Search items..." oninput="filterMarket()" style="flex:1;"/>
+            <button class="btn btn-green" onclick="openAddListing()">+ Add</button>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="setCat(this,'all')">All</button>
+            <button class="filter-tab" onclick="setCat(this,'seeds')">🌱 Seeds</button>
+            <button class="filter-tab" onclick="setCat(this,'tools')">🔧 Tools</button>
+            <button class="filter-tab" onclick="setCat(this,'equipment')">⚙️ Equipment</button>
+            <button class="filter-tab" onclick="setCat(this,'fertilizer')">🧴 Fertilizer</button>
+            <button class="filter-tab" onclick="setCat(this,'produce')">🍅 Produce</button>
+          </div>
+          <div class="market-grid" id="market-grid"></div>
+        </div>
+
+        <!-- MANDI -->
+        <div class="panel" id="panel-mandi">
+          <h3 class="panel-title">💰 Live Mandi Prices</h3>
+          <div class="mandi-toolbar">
+            <input class="field" id="mandi-search" placeholder="Search crop..." oninput="filterMandi()" style="flex:1;"/>
+            <select class="field" id="mandi-state" style="width:150px;" onchange="filterMandi()">
+              <option>All States</option><option>Tamil Nadu</option><option>Maharashtra</option>
+              <option>Punjab</option><option>Karnataka</option><option>Uttar Pradesh</option>
+            </select>
+            <button class="btn btn-green" onclick="refreshMandi()">🔄</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Crop</th><th>Mandi</th><th>State</th><th>₹/Qtl</th><th>Change</th></tr></thead>
+              <tbody id="mandi-body"></tbody>
+            </table>
+          </div>
+          <h4 class="sub-heading">📈 Paddy Price Trend</h4>
+          <div class="bar-chart" id="mandi-chart"></div>
+        </div>
+
+        <!-- SCHEMES -->
+        <div class="panel" id="panel-schemes">
+          <h3 class="panel-title">🏛 Government Schemes</h3>
+          <input class="field" placeholder="Search schemes..." oninput="filterSchemes(this.value)" style="margin-bottom:1.2rem;width:100%;"/>
+          <div id="schemes-list"></div>
+        </div>
+
+        <!-- LOAN -->
+        <div class="panel" id="panel-loan">
+          <h3 class="panel-title">🏦 Loan Calculator</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Loan Type</label>
+              <select class="field" id="loan-type" onchange="onLoanTypeChange()">
+                <option value="7">Kisan Credit Card (7%)</option>
+                <option value="4">PM Kisan (4%)</option>
+                <option value="9">Personal Agri (9%)</option>
+                <option value="6.5">NABARD (6.5%)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Interest Rate %</label>
+              <input type="number" class="field" id="loan-rate" value="7" oninput="calcLoan()"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Loan Amount (₹)</label>
+              <input type="number" class="field" id="loan-amt" placeholder="e.g. 100000" oninput="calcLoan()"/>
+            </div>
+            <div class="form-group"><label>Duration (months)</label>
+              <input type="number" class="field" id="loan-months" placeholder="e.g. 36" oninput="calcLoan()"/>
+            </div>
+          </div>
+          <div class="loan-result" id="loan-result" style="display:none;">
+            <div class="loan-row"><span>Monthly EMI</span><strong id="l-emi">₹0</strong></div>
+            <div class="loan-row"><span>Total Interest</span><strong id="l-int">₹0</strong></div>
+            <div class="loan-row"><span>Total Payment</span><strong id="l-total">₹0</strong></div>
+            <div class="loan-row"><span>Subsidy</span><strong id="l-sub" class="green-text">₹0</strong></div>
+          </div>
+          <div id="loan-chart-wrap" style="display:none;margin-top:1.5rem;">
+            <h4 class="sub-heading">📊 EMI Schedule</h4>
+            <div class="bar-chart" id="loan-chart"></div>
+          </div>
+        </div>
+
+        <!-- RATINGS -->
+        <div class="panel" id="panel-ratings">
+          <h3 class="panel-title">⭐ Ratings & Reviews</h3>
+          <div class="rate-form">
+            <h4>Rate your last service</h4>
+            <div class="stars-row" id="stars-input">
+              <span class="star-btn" onclick="setRating(1)">★</span>
+              <span class="star-btn" onclick="setRating(2)">★</span>
+              <span class="star-btn"
